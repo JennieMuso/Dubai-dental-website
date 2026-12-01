@@ -10,7 +10,7 @@ The public site is built with Astro. English is the default at `/`; Arabic is at
 - All 36 page documents and both settings documents have been imported and published as initial demo content.
 - To fix Arabic spelling, open the Arabic page in Studio, find the phrase under **Page text**, change its **Text** field, and publish. The page title and search description are editable in the same document.
 
-Publishing changes the CMS content. Rebuild and redeploy the Astro site to display the change publicly. Once a hosting provider is chosen, connect a Sanity publish webhook to its build hook.
+Publishing changes the CMS content. The public site is hosted on Cloudflare Pages at https://dubai-dental-website.pages.dev/ and builds from the GitHub `main` branch with `npm run build` and output directory `dist`. A Sanity publish does not currently trigger a Pages build; redeploy from Cloudflare Pages after content edits. A publish webhook and Pages build hook can automate that step when configured.
 
 ## Local development
 
