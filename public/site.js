@@ -1,4 +1,5 @@
 (() => {
+  const arabic = document.documentElement.lang === 'ar';
   const header = document.querySelector('.site-header, .page-header, .doctor-header');
   const desktopNav = header?.querySelector('.desktop-nav, .page-nav, .doctor-nav, .arabic-nav');
 
@@ -38,14 +39,14 @@
     if (!menu) {
       menu = document.createElement('nav');
       menu.className = 'mobile-menu';
-      menu.setAttribute('aria-label', 'Mobile menu');
+      menu.setAttribute('aria-label', arabic ? 'قائمة الهاتف' : 'Mobile menu');
       header.append(menu);
     }
     menu.innerHTML = desktopNav.innerHTML;
 
     if (!menu.id) menu.id = 'mobile-menu';
     toggle.setAttribute('aria-controls', menu.id);
-    toggle.setAttribute('aria-label', 'Open menu');
+    toggle.setAttribute('aria-label', arabic ? 'افتح القائمة' : 'Open menu');
     toggle.textContent = '';
 
     menu.querySelector('.nav-book')?.classList.add('mobile-menu-book');
@@ -56,7 +57,7 @@
     const setMenu = (open, returnFocus = false) => {
       window.clearTimeout(closeTimer);
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', arabic ? (open ? 'أغلق القائمة' : 'افتح القائمة') : (open ? 'Close menu' : 'Open menu'));
       header.classList.toggle('nav-active', open);
       document.body.classList.toggle('nav-open', open);
 

@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import * as cheerio from 'cheerio';
 import { createClient } from '@sanity/client';
-import { arabicPage } from './arabic';
+import translations from './ar-translations.json';
 import { pagePath, type PageId } from './routes';
 
 type Lang = 'en' | 'ar';
@@ -51,47 +51,54 @@ function applySettings($:cheerio.CheerioAPI, settings:Awaited<ReturnType<typeof 
   }
   if (settings.book) { $('header').first().attr('data-book-label',settings.book); $('header .header-book, header .doctor-header-book, header .nav-book').text(settings.book); }
 }
-function applyCopy($:cheerio.CheerioAPI, scope:cheerio.Cheerio<any>, overrides:Copy[] = []) {
-  const values = new Map(overrides.map(item=>[item.key,item.value]));
+function translate(value:string, lang:Lang) {
+  return lang === 'ar' ? (translations as Record<string,string>)[value] || value : value;
+}
+function applyCopy($:cheerio.CheerioAPI, scope:cheerio.Cheerio<any>, lang:Lang, overrides:Copy[] = []) {
   const extracted:Copy[] = [];
-  let count = 0;
+  const nodes:{node:any; source:string; key:string}[] = [];
   function visit(node:any) {
     if (node.type === 'text' && node.data?.trim() && !['script','style','svg'].includes(node.parent?.name)) {
-      const key = `t${String(++count).padStart(4,'0')}`;
+      const key = `t${String(nodes.length+1).padStart(4,'0')}`;
       const source = node.data.trim();
-      extracted.push({key,label:source.slice(0,72),value:source});
-      if (values.has(key)) node.data = node.data.replace(source, values.get(key) || '');
+      nodes.push({node,source,key});
     }
     for (const child of node.children || []) visit(child);
   }
   scope.each((_,el)=>visit(el));
+  // The original Arabic documents used a shorter template. Ignore their
+  // numbered overrides until the shared-template documents are published.
+  const values = new Map((overrides.length === nodes.length ? overrides : []).map(item=>[item.key,item.value]));
+  for (const {node,source,key} of nodes) {
+    const value = values.get(key) ?? translate(source,lang);
+    extracted.push({key,label:source.slice(0,72),value});
+    node.data = node.data.replace(source,value);
+  }
   return extracted;
 }
 export async function preparePage(id:PageId,lang:Lang, cms?:Awaited<ReturnType<typeof getCmsPage>>) {
-  if (lang === 'ar') {
-    const source = arabicPage(id);
-    const $ = cheerio.load(source.html, null, false);
-    const copy = applyCopy($,$.root(),cms?.copy);
-    applySettings($,await getCmsSettings(lang),lang);
-    $('.ar-header').append(languageSwitch(id,lang));
-    const description = cms?.description || $('main p').filter((_,el)=>$(el).text().trim().length > 30).first().text().trim();
-    return {title:cms?.title || source.title, description, body:$.html(), copy, css:['/pages.css','/arabic.css'], scripts:['/site.js'], structuredData:[], bodyClass:'arabic-page'};
-  }
   const raw = await readFile(fromRoot(`legacy/${id}.html`),'utf8');
   const $ = cheerio.load(raw);
-  const title = cms?.title || $('title').first().text();
-  const description = cms?.description || $('meta[name="description"]').attr('content') || '';
+  const title = cms?.title || translate($('title').first().text(),lang);
+  const description = cms?.description || translate($('meta[name="description"]').attr('content') || '',lang);
   const css = $('head link[rel="stylesheet"]').map((_,el)=>rewriteUrl($(el).attr('href') || '',lang)).get();
-  const structuredData = $('head script[type="application/ld+json"]').map((_,el)=>$(el).html() || '').get();
+  if (lang === 'ar') css.push('/arabic.css');
+  const structuredData = lang === 'en' ? $('head script[type="application/ld+json"]').map((_,el)=>$(el).html() || '').get() : [];
   const scripts = $('body script[src]').map((_,el)=>rewriteUrl($(el).attr('src') || '',lang)).get();
   $('body script[src]').remove();
   $('body script:not([src])').remove();
-  const copy = applyCopy($,$('body'),cms?.copy);
+  const copy = applyCopy($,$('body'),lang,cms?.copy);
+  if (lang === 'ar') $('body [alt], body [placeholder], body [aria-label]').each((_,el)=>{
+    for (const attr of ['alt','placeholder','aria-label']) {
+      const value = $(el).attr(attr);
+      if (value) $(el).attr(attr,translate(value.trim(),lang));
+    }
+  });
   $('body [href]').each((_,el)=>{const val=$(el).attr('href'); if(val) $(el).attr('href',rewriteUrl(val,lang));});
   $('body [src]').each((_,el)=>{const val=$(el).attr('src'); if(val) $(el).attr('src',rewriteUrl(val,lang));});
   applySettings($,await getCmsSettings(lang),lang);
   $('header').first().append(languageSwitch(id,lang));
-  const bodyClass = $('body').attr('class') || '';
+  const bodyClass = `${$('body').attr('class') || ''}${lang === 'ar' ? ' arabic-page' : ''}`.trim();
   const body = $('body').html() || '';
   return {title,description,body,copy,css,scripts,structuredData,bodyClass};
 }

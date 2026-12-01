@@ -1,27 +1,19 @@
-@font-face{font-family:NotoArabic;src:local('Noto Sans Arabic'),local('Arial');font-display:swap}
-.arabic-page{font-family:NotoArabic,Tahoma,Arial,sans-serif;line-height:1.7;color:#301a1a;background:#fff6ec}
-.arabic-page h1,.arabic-page h2,.arabic-page h3,.arabic-page p,.arabic-page a{font-family:inherit}
-.ar-header{display:flex;align-items:center;gap:2rem;direction:rtl}
-.arabic-nav{display:flex;gap:1.5rem;align-items:center;margin-inline:auto}
-.arabic-nav a{color:inherit;text-decoration:none}
-.ar-header .header-book{margin-inline-start:auto}
-.ar-main{min-height:60vh}
-.ar-hero{position:relative;min-height:72vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw;padding:4rem 5vw;background:#6c151e;color:#fff}
-.ar-hero img{width:100%;height:54vh;object-fit:cover;order:2}
-.ar-hero h1,.ar-intro h1{font-size:clamp(2.7rem,5vw,5.7rem);line-height:1.12;margin:0 0 1.5rem}
-.ar-hero p,.ar-intro p{font-size:clamp(1.1rem,1.8vw,1.45rem);max-width:37rem}
-.ar-intro{padding:7rem 5vw 5rem;background:#6c151e;color:#fff}
-.ar-intro a{color:inherit}
-.ar-section{padding:5rem 5vw;max-width:1440px;margin:auto}
-.ar-section h2{font-size:clamp(2rem,3.6vw,3.7rem);line-height:1.2;margin:0 0 1.25rem}
-.ar-section p{font-size:1.2rem;max-width:52rem}
-.ar-section:nth-child(even){background:#f2e5d7;max-width:none}
-.arabic-page .service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:2.5rem}
-.arabic-page .service-card{background:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:2rem;min-height:15rem}
-.arabic-page .service-card h2{font-size:1.5rem}
-.arabic-page .service-card p{font-size:1rem}
-.arabic-page .service-card a{color:#6c151e}
-.arabic-page .button{display:inline-block;background:#b65038;color:#fff;padding:1rem 1.5rem;text-decoration:none;margin-top:1.5rem}
-.ar-footer{direction:rtl}
-.ar-footer .footer-column{text-align:right}
-@media(max-width:850px){.ar-header{gap:.5rem}.arabic-nav{display:none}.ar-header .header-book{display:none}.ar-hero{grid-template-columns:1fr;padding:3rem 5vw}.ar-hero img{order:0;height:35vh}.ar-intro{padding-top:6rem}.ar-section{padding:3.5rem 5vw}}
+/* Arabic shares the English markup and visual system. */
+@font-face { font-family: NacreArabic; src: local('Noto Sans Arabic'), local('Noto Naskh Arabic'); font-display: swap; }
+.arabic-page { font-family: NacreArabic, Tahoma, Arial, sans-serif; line-height: 1.65; }
+.arabic-page h1,.arabic-page h2,.arabic-page h3,.arabic-page p,.arabic-page a,.arabic-page button,.arabic-page input,.arabic-page select,.arabic-page textarea { font-family: inherit; }
+.arabic-page h1,.arabic-page h2,.arabic-page h3 { letter-spacing: 0; line-height: 1.18; }
+.arabic-page .wordmark,.arabic-page .page-logo,.arabic-page .doctor-logo,.arabic-page .footer-logo { font-family: 'Onest', Arial, sans-serif; direction: ltr; }
+.arabic-page .site-header .wordmark,.arabic-page .page-header .page-logo,.arabic-page .doctor-header .doctor-logo { justify-self: start; }
+.arabic-page .desktop-nav,.arabic-page .page-nav,.arabic-page .doctor-nav { justify-self: end; }
+.arabic-page .footer-column { align-items: flex-start; text-align: right; }
+.arabic-page .phone,.arabic-page a[href^='tel:'],.arabic-page a[href^='mailto:'] { direction: ltr; unicode-bidi: isolate; }
+.arabic-page .skip-link { left: auto; right: 0; }
+.arabic-page .answer-card { border-right: 0; border-left: 1.5px solid rgba(75,14,21,.3); }
+.arabic-page .answer-card:last-child { border-left: 0; }
+.arabic-page .faq-list summary::after { right: auto; left: 0; }
+.arabic-page .country-option { text-align: right; }
+.arabic-page .field select { padding-right: 1rem; padding-left: 3.5rem; background-position: left 1.1rem center; }
+.arabic-page .date-control > span { left: auto; right: 1rem; padding-right: 0; padding-left: .4rem; }
+.arabic-page .service-tile-arrow { transform: scaleX(-1); }
+@media (max-width: 900px) { .arabic-page .answer-card { border-left: 0; } .arabic-page .mobile-menu { align-items: flex-start; } }

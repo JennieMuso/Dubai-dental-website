@@ -1,3 +1,4 @@
+const arabic = document.documentElement.lang === 'ar';
 document.querySelectorAll("[data-mail-form]").forEach((form) => {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -17,7 +18,7 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
     const subject = form.dataset.subject || "Nacre Dental enquiry";
     const href = `mailto:hello@nacredental.ae?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
     const status = form.querySelector(".form-status");
-    if (status) status.textContent = "Your email app is opening with the details you entered.";
+    if (status) status.textContent = arabic ? 'سيُفتح تطبيق البريد الإلكتروني بالتفاصيل التي أدخلتها.' : 'Your email app is opening with the details you entered.';
     window.location.href = href;
   });
 });
@@ -25,7 +26,7 @@ document.querySelectorAll("[data-mail-form]").forEach((form) => {
 document.querySelectorAll('[data-phone-country]').forEach((countryCode) => {
   const phoneInput = countryCode.closest('.phone-input').querySelector('input[type="tel"]');
   countryCode.addEventListener('change', () => {
-    phoneInput.placeholder = countryCode.value === '+971' ? '50 123 4567' : 'Phone number';
+    phoneInput.placeholder = countryCode.value === '+971' ? '50 123 4567' : (arabic ? 'رقم الهاتف' : 'Phone number');
   });
 });
 
@@ -53,5 +54,5 @@ if (requestedDoctor && doctorNames[requestedDoctor] && bookingForm) {
   doctorField.value = doctorNames[requestedDoctor];
   bookingForm.append(doctorField);
   const status = bookingForm.querySelector(".form-status");
-  if (status) status.textContent = `Requesting an appointment with ${doctorNames[requestedDoctor]}.`;
+  if (status) status.textContent = arabic ? `طلب موعد مع ${doctorNames[requestedDoctor]}.` : `Requesting an appointment with ${doctorNames[requestedDoctor]}.`;
 }
