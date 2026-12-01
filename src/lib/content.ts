@@ -103,5 +103,8 @@ export async function preparePage(id:PageId,lang:Lang, cms?:Awaited<ReturnType<t
   return {title,description,body,copy,css,scripts,structuredData,bodyClass};
 }
 function languageSwitch(id:PageId, lang:Lang) {
-  return `<nav class="language-switch" aria-label="${lang === 'ar' ? 'اللغة' : 'Language'}"><a href="${pagePath(id,'en')}" lang="en" hreflang="en" ${lang === 'en' ? 'aria-current="true"' : ''}>🇬🇧 ENG</a><a href="${pagePath(id,'ar')}" lang="ar" hreflang="ar" ${lang === 'ar' ? 'aria-current="true"' : ''}>🇦🇪 AR</a></nav>`;
+  const current = lang === 'ar' ? '🇦🇪 AR' : '🇬🇧 ENG';
+  const target = lang === 'ar' ? 'en' : 'ar';
+  const option = target === 'ar' ? '🇦🇪 AR' : '🇬🇧 ENG';
+  return `<details class="language-switch" dir="ltr"><summary aria-label="${lang === 'ar' ? 'اللغة: العربية' : 'Language: English'}">${current}</summary><a href="${pagePath(id,target)}" lang="${target}" hreflang="${target}" aria-label="${target === 'ar' ? 'التبديل إلى العربية' : 'Switch to English'}">${option}</a></details>`;
 }

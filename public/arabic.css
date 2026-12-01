@@ -16,4 +16,5 @@
 .arabic-page .field select { padding-right: 1rem; padding-left: 3.5rem; background-position: left 1.1rem center; }
 .arabic-page .date-control > span { left: auto; right: 1rem; padding-right: 0; padding-left: .4rem; }
 .arabic-page .service-tile-arrow { transform: scaleX(-1); }
+.arabic-page.alternate-home .manifesto { text-align: right; }
 @media (max-width: 900px) { .arabic-page .answer-card { border-left: 0; } .arabic-page .mobile-menu { align-items: flex-start; } }

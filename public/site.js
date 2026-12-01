@@ -1,5 +1,17 @@
 (() => {
   const arabic = document.documentElement.lang === 'ar';
+  const languageSwitch = document.querySelector('.language-switch');
+  if (languageSwitch) {
+    document.addEventListener('pointerdown', (event) => {
+      if (!languageSwitch.contains(event.target)) languageSwitch.open = false;
+    });
+    languageSwitch.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && languageSwitch.open) {
+        languageSwitch.open = false;
+        languageSwitch.querySelector('summary')?.focus();
+      }
+    });
+  }
   const header = document.querySelector('.site-header, .page-header, .doctor-header');
   const desktopNav = header?.querySelector('.desktop-nav, .page-nav, .doctor-nav, .arabic-nav');
 
