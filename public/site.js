@@ -1,13 +1,13 @@
 (() => {
   const header = document.querySelector('.site-header, .page-header, .doctor-header');
-  const desktopNav = header?.querySelector('.desktop-nav, .page-nav, .doctor-nav');
+  const desktopNav = header?.querySelector('.desktop-nav, .page-nav, .doctor-nav, .arabic-nav');
 
   if (header && desktopNav) {
     if (!desktopNav.querySelector('.nav-book')) {
       const book = document.createElement('a');
       book.className = 'nav-book';
-      book.href = 'booking.html';
-      book.textContent = 'Book an appointment';
+      book.href = document.documentElement.lang === 'ar' ? '/ar/booking' : '/booking';
+      book.textContent = header.dataset.bookLabel || (document.documentElement.lang === 'ar' ? 'احجز موعداً' : 'Book an appointment');
       desktopNav.append(book);
     }
     const hero = document.querySelector('.hero, .page-hero, .doctor-hero');

@@ -1,0 +1,28 @@
+---
+import { pagePath, type PageId } from '../lib/routes';
+interface Props { id:PageId; lang:'en'|'ar'; title:string; description:string; body:string; css:string[]; scripts:string[]; structuredData:string[]; bodyClass:string }
+const {id,lang,title,description,body,css,scripts,structuredData,bodyClass} = Astro.props;
+const canonicalBase = import.meta.env.PUBLIC_SITE_URL;
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#6c151e" />
+  <meta name="description" content={description} />
+  <title>{title}</title>
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/onest-400.woff2" as="font" type="font/woff2" crossorigin />
+  {canonicalBase && <link rel="canonical" href={new URL(pagePath(id,lang),canonicalBase).href} />}
+  {canonicalBase && <link rel="alternate" hreflang="en" href={new URL(pagePath(id,'en'),canonicalBase).href} />}
+  {canonicalBase && <link rel="alternate" hreflang="ar" href={new URL(pagePath(id,'ar'),canonicalBase).href} />}
+  {structuredData.map(json=><script type="application/ld+json" set:html={json} />)}
+  {css.map(href=><link rel="stylesheet" href={href} />)}
+  <link rel="stylesheet" href="/migration.css" />
+</head>
+<body class={bodyClass}>
+  <Fragment set:html={body} />
+  {scripts.map(src=><script is:inline src={src}></script>)}
+</body>
+</html>

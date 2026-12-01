@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import {pages,type PageId} from '../lib/routes';
+import {getCmsPage,preparePage} from '../lib/content';
+export function getStaticPaths(){ return pages.filter(id=>id!=='index').map(id=>({params:{slug:id}})); }
+const id = Astro.params.slug as PageId; const lang = 'en';
+const page = await preparePage(id,lang,await getCmsPage(id,lang));
+---
+<Base id={id} lang={lang} {...page} />

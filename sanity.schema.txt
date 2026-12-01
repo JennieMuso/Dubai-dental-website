@@ -1,0 +1,31 @@
+// Deployed to Sanity project wcp4aqz7, production dataset, default workspace.
+// Sanity's managed Studio is the editor. Keep this declaration in sync when its schema changes.
+{
+  name: 'copyItem', title: 'Text item', type: 'object',
+  fields: [
+    {name: 'key', title: 'Key', type: 'string', readOnly: true},
+    {name: 'label', title: 'Where it appears', type: 'string', readOnly: true},
+    {name: 'value', title: 'Text', type: 'text', rows: 3}
+  ]
+}
+{
+  name: 'sitePage', title: 'Website page', type: 'document',
+  fields: [
+    {name: 'pageId', title: 'Page', type: 'string', readOnly: true},
+    {name: 'language', title: 'Language', type: 'string', readOnly: true},
+    {name: 'title', title: 'Browser title', type: 'string'},
+    {name: 'description', title: 'Search description', type: 'text', rows: 2},
+    {name: 'copy', title: 'Page text', description: 'Find a phrase by its current wording, edit its Text field, and publish.', type: 'array', of: [{type: 'copyItem'}]}
+  ]
+}
+{
+  name: 'siteSettings', title: 'Site settings', type: 'document',
+  fields: [
+    {name: 'language', title: 'Language', type: 'string', readOnly: true},
+    {name: 'home', title: 'Home navigation label', type: 'string'},
+    {name: 'services', title: 'Services navigation label', type: 'string'},
+    {name: 'about', title: 'About navigation label', type: 'string'},
+    {name: 'contact', title: 'Contact navigation label', type: 'string'},
+    {name: 'book', title: 'Book button label', type: 'string'}
+  ]
+}

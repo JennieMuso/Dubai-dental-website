@@ -1,0 +1,5 @@
+.language-switch{display:flex;align-items:center;gap:.35rem;direction:ltr;white-space:nowrap;margin-inline:1rem}
+.language-switch a{display:inline-flex;align-items:center;gap:.25rem;padding:.45rem .55rem;text-decoration:none;font:600 .78rem/1.2 Arial,sans-serif;color:inherit;border-radius:2px}
+.language-switch a[aria-current="true"]{text-decoration:underline;text-underline-offset:.35rem}
+.language-switch a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(max-width:850px){.language-switch{margin-inline-start:auto;margin-inline-end:3.75rem;gap:0}.language-switch a{padding:.35rem}}

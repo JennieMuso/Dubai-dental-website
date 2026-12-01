@@ -1,0 +1,7 @@
+---
+import Base from '../layouts/Base.astro';
+import {getCmsPage,preparePage} from '../lib/content';
+const id = 'index'; const lang = 'en';
+const page = await preparePage(id,lang,await getCmsPage(id,lang));
+---
+<Base id={id} lang={lang} {...page} />
