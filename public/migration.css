@@ -60,3 +60,28 @@
   .site-header .menu-toggle,.page-header .menu-toggle,.doctor-header .menu-toggle { grid-column: 3; grid-row: 1; justify-self: end; }
   .site-header .language-switch,.page-header .language-switch,.doctor-header .language-switch { grid-column: 2; grid-row: 1; justify-self: end; }
 }
+
+/* Keep the floating header and booking CTA; mark regular links without a fill. */
+:is(.desktop-nav, .page-nav, .doctor-nav) > a:not(.nav-book) {
+  position: relative;
+  border-radius: 0;
+}
+:is(.desktop-nav, .page-nav, .doctor-nav) > a:not(.nav-book):is(:hover, :active, [aria-current="page"]) {
+  background: transparent;
+  color: var(--rust);
+  transform: none;
+}
+:is(.desktop-nav, .page-nav, .doctor-nav) > a[aria-current="page"]:not(.nav-book)::after {
+  content: "";
+  position: absolute;
+  inset-inline: 1.05rem;
+  inset-block-end: .6rem;
+  border-block-end: 2px solid currentColor;
+  pointer-events: none;
+}
+.mobile-menu > a[aria-current="page"]:not(.nav-book) {
+  color: var(--rust);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .18em;
+}

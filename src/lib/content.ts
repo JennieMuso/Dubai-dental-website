@@ -97,6 +97,11 @@ export async function preparePage(id:PageId,lang:Lang, cms?:Awaited<ReturnType<t
   $('body [href]').each((_,el)=>{const val=$(el).attr('href'); if(val) $(el).attr('href',rewriteUrl(val,lang));});
   $('body [src]').each((_,el)=>{const val=$(el).attr('src'); if(val) $(el).attr('src',rewriteUrl(val,lang));});
   applySettings($,await getCmsSettings(lang),lang);
+  const currentPath = pagePath(id,lang);
+  $('header :is(.desktop-nav, .page-nav, .doctor-nav, .mobile-menu) > a').each((_,el)=>{
+    const link = $(el);
+    if (link.attr('href') === currentPath) link.attr('aria-current','page');
+  });
   $('header').first().append(languageSwitch(id,lang));
   const bodyClass = `${$('body').attr('class') || ''}${lang === 'ar' ? ' arabic-page' : ''}`.trim();
   const body = $('body').html() || '';
